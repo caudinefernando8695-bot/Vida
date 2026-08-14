@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paquera Fácil — Frases & Cantadas</title>
+<style>
+:root{
+  --bg:#fff5f2; --bg2:#ffffff; --text:#241016; --muted:#8a6b6f;
+  --card:#ffffff; --border:#f0dcd6; --shadow:0 6px 20px rgba(155,30,60,.08);
+  --rose:#e94057; --rose-dark:#b5233b; --pink:#ff7a9c; --black:#1a0f12;
+  --grad: linear-gradient(135deg,#ff7a9c 0%, #e94057 55%, #8a1538 100%);
+}
+[data-theme="dark"]{
+  --bg:#150a0d; --bg2:#1e1013; --text:#ffe9ee; --muted:#c98d97;
+  --card:#251317; --border:#3a1b21; --shadow:0 6px 24px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0;font-family:'Segoe UI',system-ui,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;}
+header{position:sticky;top:0;z-index:20;background:var(--grad);padding:16px 16px 14px;color:#fff;box-shadow:var(--shadow);}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.brand h1{font-size:1.25rem;margin:0;font-weight:800;letter-spacing:.2px;}
+.brand h1 span{opacity:.85;font-weight:500;font-size:.75rem;display:block;margin-top:2px;}
+.icon-btn{background:rgba(255,255,255,.18);border:none;color:#fff;width:38px;height:38px;border-radius:12px;font-size:1.05rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.icon-btn:hover{background:rgba(255,255,255,.32);transform:translateY(-1px);}
+.actions-top{display:flex;gap:8px;}
+.searchbar{margin-top:14px;display:flex;align-items:center;background:rgba(255,255,255,.92);border-radius:14px;padding:10px 12px;gap:8px;}
+.searchbar input{border:none;outline:none;background:transparent;flex:1;font-size:.95rem;color:#3a0f1a;}
+.mode-tabs{display:flex;gap:8px;margin-top:12px;}
+.mode-tab{flex:1;text-align:center;padding:8px;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-weight:700;font-size:.82rem;cursor:pointer;border:1.5px solid transparent;}
+.mode-tab.active{background:#fff;color:var(--rose-dark);}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:.15s;}
+.chip.active{background:var(--grad);color:#fff;border-color:transparent;}
+.daily{margin:6px 16px 4px;background:var(--grad);border-radius:18px;padding:18px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow);}
+.daily::after{content:"❤";position:absolute;right:-10px;bottom:-20px;font-size:6rem;opacity:.15;}
+.daily .label{font-size:.7rem;text-transform:uppercase;letter-spacing:1.5px;opacity:.85;font-weight:700;}
+.daily p{font-size:1.05rem;font-weight:600;margin:8px 0 12px;line-height:1.4;}
+.daily-actions{display:flex;gap:10px;}
+.mini-btn{background:rgba(255,255,255,.22);border:none;color:#fff;padding:7px 12px;border-radius:10px;font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:5px;}
+.mini-btn:hover{background:rgba(255,255,255,.35);}
+main{padding:6px 16px 90px;}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);animation:pop .35s forwards;}
+@keyframes pop{to{opacity:1;transform:translateY(0);}}
+.card .cat-tag{font-size:.68rem;font-weight:700;color:var(--rose);text-transform:uppercase;letter-spacing:.6px;}
+.card p{margin:8px 0 12px;font-size:1rem;line-height:1.5;font-weight:500;}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.act{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:10px;font-size:.78rem;cursor:pointer;display:flex;align-items:center;gap:5px;font-weight:600;transition:.15s;}
+.act:hover{border-color:var(--rose);color:var(--rose);}
+.act.fav.active{background:var(--rose);color:#fff;border-color:var(--rose);}
+.empty{text-align:center;color:var(--muted);padding:50px 20px;font-size:.95rem;}
+.fab{position:fixed;right:18px;bottom:22px;background:var(--grad);color:#fff;border:none;width:56px;height:56px;border-radius:50%;font-size:1.6rem;box-shadow:0 8px 22px rgba(233,64,87,.45);cursor:pointer;z-index:25;}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;z-index:25;}
+.nav-btn{flex:1;text-align:center;padding:10px 4px 8px;background:none;border:none;color:var(--muted);font-size:.68rem;font-weight:700;cursor:pointer;}
+.nav-btn .ic{font-size:1.15rem;display:block;}
+.nav-btn.active{color:var(--rose);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none;align-items:flex-end;justify-content:center;}
+.overlay.show{display:flex;}
+.sheet{background:var(--bg2);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:20px;max-height:85vh;overflow-y:auto;animation:slideup .25s;}
+@keyframes slideup{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.sheet h2{margin:0 0 14px;font-size:1.1rem;}
+.field{margin-bottom:14px;}
+.field label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px;}
+.field select, .field textarea, .field input[type=time]{width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:.9rem;}
+.field textarea{resize:vertical;min-height:80px;}
+.row2{display:flex;gap:10px;}
+.row2>*{flex:1;}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);}
+.switch{position:relative;width:46px;height:26px;background:var(--border);border-radius:20px;cursor:pointer;}
+.switch.on{background:var(--rose);}
+.switch::after{content:"";position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.2s;}
+.switch.on::after{left:23px;}
+.primary-btn{width:100%;background:var(--grad);color:#fff;border:none;padding:13px;border-radius:12px;font-weight:700;font-size:.95rem;cursor:pointer;margin-top:6px;}
+.ghost-btn{width:100%;background:transparent;border:1.5px solid var(--border);color:var(--text);padding:11px;border-radius:12px;font-weight:700;font-size:.9rem;cursor:pointer;margin-top:8px;}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-30px);background:var(--black);color:#fff;padding:10px 18px;border-radius:12px;font-size:.85rem;z-index:60;opacity:0;transition:.25s;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div>
+      <h1>Paquera Fácil <span id="tag-line">frases & cantadas para todos os momentos</span></h1>
+    </div>
+    <div class="actions-top">
+      <button class="icon-btn" id="btnTheme" title="Tema">🌙</button>
+      <button class="icon-btn" id="btnSettings" title="Definições">⚙️</button>
+    </div>
+  </div>
+  <div class="searchbar">
+    <span>🔍</span>
+    <input id="searchInput" type="text" placeholder="Procurar por palavra-chave ou tópico...">
+  </div>
+  <div class="mode-tabs">
+    <div class="mode-tab active" data-mode="frases">💬 Frases</div>
+    <div class="mode-tab" data-mode="cantadas">😉 Cantadas</div>
+  </div>
+</header>
+
+<div class="chips" id="chipBar"></div>
+
+<div class="daily" id="dailyBox">
+  <div class="label" id="dailyLabel">Frase do dia</div>
+  <p id="dailyText">A carregar...</p>
+  <div class="daily-actions">
+    <button class="mini-btn" id="dailyCopy">📋 Copiar</button>
+    <button class="mini-btn" id="dailyShare">📤 Partilhar</button>
+    <button class="mini-btn" id="dailySpeak">🔊 Ouvir</button>
+  </div>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="emptyState" style="display:none;">Nenhuma frase encontrada. Tenta outra palavra ou categoria 🙂</div>
+</main>
+
+<button class="fab" id="btnAdd" title="Adicionar frase">＋</button>
+
+<div class="bottom-nav">
+  <button class="nav-btn active" data-tab="home"><span class="ic">🏠</span>Início</button>
+  <button class="nav-btn" data-tab="favorites"><span class="ic">❤</span>Favoritos</button>
+  <button class="nav-btn" data-tab="blog"><span class="ic">📝</span>Blog</button>
+  <button class="nav-btn" data-tab="settings2"><span class="ic">⚙️</span>Ajustes</button>
+</div>
+
+<!-- Add phrase sheet -->
+<div class="overlay" id="addOverlay">
+  <div class="sheet">
+    <h2>Adicionar a minha frase</h2>
+    <div class="field">
+      <label>Modo</label>
+      <select id="newMode">
+        <option value="frases">Frase</option>
+        <option value="cantadas">Cantada</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Categoria</label>
+      <select id="newCategory"></select>
+    </div>
+    <div class="field">
+      <label>Texto</label>
+      <textarea id="newText" placeholder="Escreve aqui a tua frase..."></textarea>
+    </div>
+    <button class="primary-btn" id="saveNew">Guardar</button>
+    <button class="ghost-btn" id="cancelNew">Cancelar</button>
+  </div>
+</div>
+
+<!-- Settings sheet -->
+<div class="overlay" id="settingsOverlay">
+  <div class="sheet">
+    <h2>Definições</h2>
+
+    <div class="field">
+      <label>Idioma</label>
+      <select id="langSelect">
+        <option value="pt-PT">Português (Portugal/Moçambique)</option>
+        <option value="pt-BR">Português (Brasil)</option>
+        <option value="en">English</option>
+      </select>
+    </div>
+
+    <div class="toggle-row">
+      <span>Tema escuro</span>
+      <div class="switch" id="switchTheme"></div>
+    </div>
+
+    <div class="field" style="margin-top:14px;">
+      <label>Voz da leitura (texto-para-voz)</label>
+      <select id="voiceGender">
+        <option value="female">Feminina</option>
+        <option value="male">Masculina</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Voz específica do sistema</label>
+      <select id="voiceSelect"></select>
+      <div id="voiceStatus" style="font-size:.75rem;color:var(--muted);margin-top:6px;">A procurar vozes disponíveis...</div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label>Velocidade</label>
+        <input type="range" id="voiceRate" min="0.6" max="1.4" step="0.05" value="0.98" style="width:100%;">
+      </div>
+      <div class="field">
+        <label>Tom (pitch)</label>
+        <input type="range" id="voicePitch" min="0.6" max="1.6" step="0.05" value="1" style="width:100%;">
+      </div>
+    </div>
+    <button class="ghost-btn" id="btnTestVoice">🔊 Testar voz</button>
+
+    <div class="toggle-row">
+      <span>Notificação diária</span>
+      <div class="switch" id="switchNotif"></div>
+    </div>
+    <div class="field">
+      <label>Horário da notificação</label>
+      <input type="time" id="notifTime" value="09:00">
+    </div>
+
+    <button class="primary-btn" id="closeSettings">Concluído</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DADOS ============ */
+const CATEGORIES_FRASES = [
+ {id:'conquista', label:'Conquistar alguém', emoji:'💘'},
+ {id:'amor-impossivel', label:'Amor impossível', emoji:'🌧️'},
+ {id:'seguir-frente', label:'Seguir em frente', emoji:'🌱'},
+ {id:'nao-correspondido', label:'Amor não correspondido', emoji:'💔'},
+ {id:'bons-amigos', label:'Bons amigos', emoji:'🤝'},
+ {id:'falsas-amizades', label:'Falsas amizades', emoji:'🎭'},
+ {id:'motivacional', label:'Motivacional', emoji:'🔥'},
+ {id:'adoro-voce', label:'Adoro você', emoji:'💗'},
+ {id:'afeto', label:'Afeto', emoji:'🤗'},
+ {id:'afirmacao-positiva', label:'Afirmação positiva', emoji:'✨'},
+ {id:'agradecimento', label:'Agradecimento', emoji:'🙏'},
+ {id:'alegria', label:'Alegria', emoji:'😄'},
+ {id:'amor-mocambicano', label:'Amor à moçambicana', emoji:'🇲🇿'},
+ {id:'inspiradas-vodacom', label:'Frases inspiradas (estilo operadora)', emoji:'📶'},
+ {id:'alma-cansada', label:'Alma cansada', emoji:'🌙'},
+ {id:'alma-gemea', label:'Alma gémea', emoji:'💞'},
+ {id:'alma-leve', label:'Alma leve', emoji:'🕊️'},
+ {id:'pai', label:'Para o pai', emoji:'👨'},
+ {id:'mae', label:'Para a mãe', emoji:'👩'},
+ {id:'irmaos', label:'Para irmã/irmão', emoji:'👫'},
+ {id:'primeiro-encontro', label:'Primeiro encontro', emoji:'☕'},
+];
+
+const CATEGORIES_CANTADAS = [
+ {id:'romanticas', label:'Românticas', emoji:'🌹'},
+ {id:'picantes', label:'Picantes', emoji:'🌶️'},
+ {id:'engracadas', label:'Engraçadas', emoji:'😂'},
+ {id:'diretas', label:'Diretas', emoji:'🎯'},
+ {id:'trocadilhos', label:'Trocadilhos', emoji:'🔤'},
+];
+
+const PHRASES = {
+'conquista':["Não acredito em amor à primeira vista, mas acredito que vale a pena olhar de novo.","Se a timidez tivesse preço, eu pagava tudo para te dizer o que sinto.","Quero fazer parte da tua história, nem que seja só um capítulo bonito.","Há pessoas que iluminam uma sala só por entrarem — tu és uma delas.","Prefiro arriscar e ouvir um não, a viver a vida toda imaginando um e se.","Contigo, até o silêncio parece conversa.","Quero conhecer-te devagar, como quem lê um livro que não quer que acabe.","Há sorrisos que abrem portas — o teu abriu a minha.","Não prometo ser perfeito, prometo ser sincero contigo.","Gosto de pensar que ainda vamos ter uma história para contar.","Se me deres uma chance, prometo não a desperdiçar.","Tu és o tipo de pessoa que faz valer a pena sair da zona de conforto.","Ainda não te conheço bem, mas já sei que quero conhecer melhor.","Não sei se é destino, mas gosto de pensar que sim.","Há coisas que não se explicam, só se sentem — e tu és uma delas."],
+'amor-impossivel':["Há amores que a gente guarda como quem guarda um sonho que sabe que não vai acontecer.","Amar-te foi fácil; foi aceitar que nunca poderíamos ser que doeu.","Às vezes o coração escolhe sem perguntar se é possível.","Sonhei contigo tantas vezes que já dói acordar para a realidade.","Não é sobre não te amar o suficiente, é sobre o universo não estar do nosso lado.","Guardo-te num lugar que nem o tempo consegue apagar, mesmo sabendo que não podes ser meu.","Amar de longe também é amar, só que dói o dobro.","Aprendi que existem amores que só cabem na alma, não na vida.","Sonhar contigo tornou-se o meu jeito de te ter, mesmo que só por instantes.","Há sentimentos que a gente não escolhe, só aprende a carregar.","Se um dia perguntarem se valeu a pena, direi que sim — mesmo que tenha custado tudo.","O impossível não apaga o que senti, apenas ensina a viver com isso.","Amei-te em silêncio, porque foi a única forma que encontrei de te amar sem te perder.","Há histórias que não têm final feliz, mas ainda assim merecem ser vividas.","Aprendi a amar-te à distância certa — a que não me destrói."],
+'seguir-frente':["Não é sobre esquecer, é sobre aprender a caminhar com o que ficou.","Cada dia é uma nova chance de recomeçar sem pedir desculpa por isso.","Deixei ir o que me pesava, para abrir espaço ao que me faz bem.","Seguir em frente não é trair o passado, é respeitar o presente.","Curei-me sozinho porque aprendi que ninguém vem salvar-me além de mim.","Há dores que não se apagam, mas aprendemos a carregá-las mais leve.","O passado ensina, o presente constrói, o futuro agradece.","Não voltei atrás porque finalmente entendi o meu valor.","Escolhi-me, e essa foi a decisão mais corajosa que já tomei.","Não é fraqueza chorar, é fraqueza continuar onde já não pertences.","Aprendi a fechar portas sem bater, só com gratidão pelo que vivi.","O fim de um capítulo é sempre o início de outro melhor.","Levanto-me todos os dias, mesmo quando o peito ainda dói um pouco.","Sigo em frente porque sei que mereço mais paz do que a que tinha.","A vida continua, e eu escolho continuar com ela."],
+'nao-correspondido':["Amar alguém que não te ama de volta é aprender a chorar em silêncio.","Doeu perceber que o que sentia por ti nunca teve volta.","Dei o meu melhor, e ainda assim não foi suficiente — e tudo bem, aprendi com isso.","Há amores que só existem de um lado, e esse foi o meu erro e a minha lição.","Não é fácil amar alguém que escolheu não te escolher.","Aprendi que amor não correspondido também ensina, mesmo doendo.","Guardei sentimentos que nunca tiveste coragem de receber.","O pior não é amar sozinho, é continuar a esperar que mude.","Chorei por quem nunca soube o quanto era amado.","Descobri que merecia mais do que migalhas de atenção.","Amar sem ser amado de volta é uma das dores mais silenciosas que existem.","Não fui suficiente para ti, mas isso não me torna menos valioso.","Aprendi a amar-me primeiro, depois de tanto amar quem não me via.","Há corações que esperam demais por quem já escolheu ir embora.","Um dia vais perceber que também merecias ser amado assim, só que por alguém certo."],
+'bons-amigos':["Amigo bom é aquele que fica quando todos os outros já foram embora.","A amizade verdadeira não precisa de palavras todos os dias, só de presença quando importa.","Tenho amigos que são família escolhida — e essa é a melhor escolha que fiz.","Um bom amigo não julga, apenas caminha ao teu lado.","Obrigado por seres o tipo de amigo que todos deviam ter.","A distância não apaga amizades verdadeiras, só as torna mais fortes na saudade.","Amigo é quem te vê a cair e estende a mão sem perguntar porquê.","Rir contigo é sempre mais leve do que rir sozinho.","Grata por ter alguém que celebra as minhas vitórias como se fossem dele.","Amizade boa não compete, apoia.","Tenho sorte de ter amigos que ficam mesmo nos dias difíceis.","Um amigo sincero vale mais que mil conhecidos.","Obrigado por seres o meu porto seguro em dias de tempestade.","A verdadeira amizade não se mede em tempo, mede-se em lealdade.","Com amigos assim, qualquer fardo fica mais leve."],
+'falsas-amizades':["Há amizades que só existem quando precisam de ti.","Aprendi que nem toda a mão que aperta a tua é sincera.","Falsos amigos sorriem na tua frente e falam nas tuas costas.","Prefiro ficar sozinho a rodear-me de gente que finge gostar de mim.","Descobri quem eram amigos de verdade no dia em que precisei deles.","Não é o número de amigos que conta, é a sinceridade deles.","Há quem só apareça para ver o teu tropeço, não para te ajudar a levantar.","Aprendi a distância certa para quem só me procura por interesse.","Falsa amizade cansa mais do que solidão verdadeira.","Melhor um inimigo sincero do que um amigo fingido.","Silêncio ensinou-me a reconhecer quem realmente estava do meu lado.","Não guardo rancor, apenas guardo distância de quem me magoou.","Aprendi que sorriso bonito nem sempre é intenção boa.","Quem é amigo de verdade não precisa fingir.","Cansei de dar lugar a quem só sabia tirar."],
+'motivacional':["Levanta-te, o mundo não vai esperar por ti, mas tu podes conquistá-lo.","O sucesso começa no dia em que decides parar de desistir.","Cada obstáculo é apenas um degrau disfarçado.","Não desistas no capítulo em que a dor é maior — é aí que a história muda.","Tu és mais forte do que qualquer desculpa que já inventaste.","Grandes conquistas nascem de pequenas decisões diárias.","O medo só tem o poder que tu lhe dás — retira-lho hoje.","Continua, mesmo devagar, porque parar nunca fez ninguém chegar a lugar nenhum.","A disciplina de hoje é a liberdade de amanhã.","Não corras atrás do perfeito, corre atrás do possível, todos os dias.","Quem sonha grande, trabalha maior ainda.","O cansaço passa, a desistência fica — escolhe continuar.","Tu já sobreviveste a cem por cento dos teus piores dias.","Foca no progresso, não na perfeição.","Cada 'não' recebido é um passo mais perto do 'sim' certo."],
+'adoro-voce':["Adoro-te do jeito mais simples e mais sincero que existe.","Não preciso de motivo para gostar de ti — simplesmente gosto.","Adoro os teus defeitos tanto quanto adoro as tuas qualidades.","És das poucas certezas boas que tenho na vida.","Adoro-te nos dias fáceis e ainda mais nos difíceis.","Não sei explicar, só sei que contigo tudo faz mais sentido.","Adoro a forma como me fazes sentir em casa, mesmo longe.","Gosto de ti de um jeito que não cabe em palavras.","Adoro-te sem condições, sem medidas, sem pressa.","Contigo aprendi que gostar de alguém pode ser simples assim.","Adoro tudo o que fazes parecer fácil só por estares por perto.","Não troco a tua companhia por nada — adoro-te assim, inteiro.","Adoro-te no silêncio e nas conversas mais bobas.","Gostar de ti tornou-se o meu hábito mais bonito.","Adoro-te sem precisar de razão para isso."],
+'afeto':["Afeto é aquilo que se sente antes mesmo de saber explicar.","Um abraço sincero vale mais que mil palavras bonitas.","Gosto do teu carinho até nos gestos mais pequenos.","Afeto verdadeiro não grita, apenas está presente.","O teu cuidado por mim não passa despercebido — sinto-o todos os dias.","Há carinhos que curam mais do que qualquer remédio.","Gosto de como demonstras afeto sem precisar de grandes discursos.","O simples facto de te importares já é um carinho enorme.","Afeto é ficar, mesmo quando seria mais fácil ir embora.","Sinto o teu carinho até nos silêncios confortáveis.","Obrigado por me tratares com tanto afeto e paciência.","O carinho verdadeiro não se finge, sente-se.","Um olhar carinhoso teu já é capaz de melhorar o meu dia inteiro.","Gosto de como o teu afeto me faz sentir seguro.","O carinho que tens por mim é um dos meus maiores presentes."],
+'afirmacao-positiva':["Eu sou capaz de tudo aquilo que decidir com determinação.","Hoje escolho paz, mesmo quando o dia insiste em ser difícil.","Eu mereço amor, respeito e boas coisas na minha vida.","Confio no meu processo, mesmo sem ver o caminho todo.","Eu sou suficiente exatamente como sou.","Cada dia é uma nova oportunidade de crescer.","Eu atraio para mim tudo aquilo que é bom e alinhado comigo.","Escolho acreditar em mim, mesmo quando duvido.","Eu tenho força para recomeçar quantas vezes for preciso.","Sou grato pelo que tenho e confiante no que está por vir.","Eu mereço viver com leveza e alegria.","A minha paz interior não depende de aprovação externa.","Eu sou digno de amor, inclusive do meu próprio.","Confio na minha jornada, mesmo nos dias incertos.","Eu escolho, todos os dias, cuidar de mim primeiro."],
+'agradecimento':["Obrigado por existires na minha vida e a tornares mais leve.","Sou grato por cada pequeno gesto de bondade que recebo.","Obrigado por ficares mesmo quando seria mais fácil ir embora.","A gratidão que sinto por ti não cabe em palavras.","Obrigado pelas lições, boas e difíceis, que me trouxeste.","Sou grato pela vida que tenho, mesmo com todos os seus desafios.","Obrigado por acreditares em mim quando nem eu acreditava.","A tua presença é um presente que agradeço todos os dias.","Obrigado por seres exatamente quem és para mim.","Sou grato por cada amanhecer que me dá outra oportunidade.","Obrigado pelo apoio nos dias em que tudo parecia maior do que eu.","A gratidão transforma o pouco em suficiente e o suficiente em muito.","Obrigado por caminhares ao meu lado, mesmo nos dias difíceis.","Sou grato pelas pessoas certas que a vida colocou no meu caminho.","Obrigado, simplesmente, por tudo o que és e representas."],
+'alegria':["A alegria mais bonita é aquela que não precisa de motivo.","Escolho sorrir, mesmo quando o dia não colaborou.","Há uma alegria enorme nas coisas simples da vida.","Rir alto é uma das melhores formas de curar a alma.","A felicidade mora nos detalhes que insistimos em ignorar.","Alegria verdadeira é contagiante — espalha a tua.","Um coração alegre torna qualquer fardo mais leve.","Encontrei alegria em aprender a gostar da minha própria companhia.","A vida fica mais bonita quando escolhemos ver o lado leve dela.","Sorrir sem motivo aparente é um ato de resistência feliz.","A alegria simples de um dia de sol já é motivo suficiente.","Guardo a alegria nas pequenas vitórias diárias.","Feliz é quem aprende a celebrar o que tem.","A alegria genuína não se compra, se cultiva.","Escolho, todos os dias, viver com leveza e bom humor."],
+'amor-mocambicana':[],
+'amor-mocambicano':["Amor à moçambicana é capulana no ombro e coração aberto de par em par.","Contigo, mana, até o sol de Maputo fica mais quente.","O nosso amor é como o Índico: calmo por fora, profundo por dentro.","Gosto de ti como se gosta do cheiro de matapa a cozinhar em casa da avó.","Amar-te é como dançar marrabenta — de corpo e alma inteiros.","Tu és o meu tchuna, aquele carinho que não se explica, só se sente.","O nosso amor tem sabor de caril e cheiro de chá de tarde em família.","Amo-te com a força do baobá — enraizado e para durar gerações.","Contigo aprendi que amor bom é como boa conversa à sombra da mafurreira.","Mana, o teu sorriso ilumina mais que o pôr do sol na Ilha de Moçambique.","O nosso amor é feito de simplicidade, respeito e muito 'khanimambo'.","Amar-te é como ouvir timbila — ritmo que entra no corpo todo.","Tu és a minha xitima favorita, aquela que aquece o coração inteiro.","Gosto de ti como se gosta da terra — com raiz, respeito e paciência.","Contigo, cada dia parece festa de aniversário em quintal cheio de família."],
+'inspiradas-vodacom':["Onde houver sinal, haverá sempre espaço para o teu nome no meu coração.","O amor, como uma boa rede, é sempre mais forte quando conecta duas pessoas de verdade.","Mesmo longe, a nossa ligação nunca perde o sinal.","Uma boa mensagem de amor não precisa de muitos dados, só de sinceridade.","O meu coração está sempre com cobertura total para ti.","Amar-te é a chamada mais bonita que a vida me deu.","Contigo, nunca há zona sem rede — o carinho chega sempre.","A nossa conexão é daquelas que nenhuma tempestade derruba.","Onde quer que estejas, o meu pensamento encontra sempre sinal até ti.","O amor verdadeiro liga sempre, mesmo sem crédito para falar.","Que a nossa ligação continue sempre ativa, sem interrupções.","Contigo aprendi que amor bom não cai, nem em dia de chuva.","A saudade é como falta de rede — incomoda, mas passa quando reconectamos.","O meu carinho por ti tem cobertura em qualquer parte do país.","Que a vida nos mantenha sempre conectados, coração com coração."],
+'alma-cansada':["Há dias em que a alma pesa mais do que o corpo aguenta.","Estou cansado, mas ainda de pé — e isso já é uma vitória silenciosa.","A alma também precisa de descanso, não só o corpo.","Carrego um cansaço que o sono sozinho não cura.","Às vezes só preciso de alguém que entenda o meu silêncio.","O cansaço da alma pede pausa, não desistência.","Estou exausto de fingir que está tudo bem quando não está.","Há um peso silencioso que só quem já sentiu, entende.","Preciso de parar, respirar e cuidar de mim antes de tudo.","A alma cansada também merece colo e paciência.","Não é preguiça, é a alma a pedir socorro em silêncio.","Estou a aprender a descansar sem culpa.","Há dias em que sorrir é o esforço mais difícil do mundo.","O cansaço emocional também é cansaço real, e válido.","Preciso de cuidar da minha paz antes que ela desapareça de vez."],
+'alma-gemea':["Alma gémea não é sobre perfeição, é sobre reconhecimento.","Há pessoas que parecem já conhecer a nossa alma há vidas.","Encontrar a alma gémea é sentir-se em casa dentro de uma pessoa.","O nosso encontro parecia destino, não coincidência.","Alma gémea é aquela que entende o teu silêncio sem explicações.","Contigo, senti que finalmente encontrei quem faltava.","Há almas que se procuram sem saber, até se encontrarem.","O nosso vínculo parece maior do que qualquer explicação lógica.","Encontrar-te foi como reconhecer algo que já conhecia.","Alma gémea é paz, não drama.","Contigo, tudo se encaixa de um jeito que não sabia que existia.","Há conexões que o tempo não cria, só confirma.","Sinto que a nossa história já estava escrita antes de começarmos.","Alma gémea é aquela que soma, nunca divide.","Encontrei em ti a paz que nem sabia que procurava."],
+'alma-leve':["Alma leve é aquela que aprendeu a soltar o que não serve mais.","Escolho viver sem carregar mágoas desnecessárias.","A leveza da alma vem de perdoar, inclusive a nós mesmos.","Aprendi a viver com o coração mais leve, sem tanto peso.","Alma leve é quem faz as pazes com o próprio passado.","Solto o que me pesa para caminhar mais livre.","A paz interior é o maior luxo que já conquistei.","Alma leve não significa vida fácil, significa coração em paz.","Aprendi que leveza também é força.","Escolho, todos os dias, deixar ir o que não me faz bem.","A leveza chega quando paramos de lutar contra o que não podemos mudar.","Uma alma em paz vale mais do que qualquer conquista material.","Aprendi a rir mais e a levar menos peso no coração.","Alma leve caminha devagar, mas chega sempre inteira.","Escolho a simplicidade como forma de cuidar da minha paz."],
+'pai':["Obrigado, pai, por seres o meu primeiro exemplo de força e carácter.","Cresci a ver-te lutar em silêncio por nós — obrigado por isso.","Pai, o teu abraço sempre foi o meu lugar mais seguro.","Aprendi com o teu exemplo mais do que com qualquer palavra.","Obrigado por seres o alicerce que sustentou a nossa família.","Pai, a tua dedicação nunca passou despercebida — sinto-a todos os dias.","Serei sempre grato pelos sacrifícios que fizeste por mim.","O teu carinho, mesmo calado, sempre falou mais alto.","Pai, admiro a força com que enfrentaste a vida por nós.","Obrigado por me ensinares o valor do trabalho e da honestidade.","Serás sempre o meu maior exemplo de homem de bem.","Pai, o teu amor construiu quem eu sou hoje.","Obrigado por nunca teres desistido de nós, mesmo nos dias difíceis.","A tua presença, mesmo em silêncio, sempre foi o meu porto seguro.","Pai, obrigado por seres a raiz que me manteve de pé."],
+'mae':["Mãe, o teu amor foi o primeiro que conheci e o mais puro que existe.","Obrigado por cada noite mal dormida a cuidar de mim.","Mãe, a tua força ensinou-me a nunca desistir.","O teu colo sempre foi o meu lugar mais seguro no mundo.","Obrigado por seres o meu porto seguro em todas as tempestades.","Mãe, tudo o que sou hoje começou nos teus ensinamentos.","O teu amor incondicional é o meu maior tesouro.","Obrigado por acreditares em mim mesmo quando eu duvidava.","Mãe, a tua dedicação silenciosa nunca passou despercebida.","O teu carinho continua a ser o meu maior conforto na vida adulta.","Obrigado por me ensinares o significado real de amor.","Mãe, serei eternamente grato por todos os teus sacrifícios.","A tua força é a inspiração que carrego todos os dias.","Obrigado por nunca teres deixado de cuidar de mim, mesmo de longe.","Mãe, o teu amor moldou quem eu sou hoje, e sou grato por isso."],
+'irmaos':["Irmão, obrigado por seres o meu primeiro amigo de verdade.","Crescer contigo ensinou-me o significado real de lealdade.","Irmã, a nossa cumplicidade é um dos maiores tesouros que tenho.","Contigo aprendi que família também se escolhe entre brigas e risos.","Irmão, obrigado por estares presente em todas as fases da minha vida.","A nossa ligação é feita de memórias que ninguém mais entende.","Irmã, contigo aprendi o significado de apoio incondicional.","Obrigado por seres o meu porto seguro desde sempre.","Irmão, mesmo longe, sei que posso sempre contar contigo.","A nossa amizade de sangue é diferente de qualquer outra.","Irmã, obrigado por partilhares comigo tantas histórias e risadas.","Contigo aprendi que ter um irmão é ter um amigo para a vida toda.","Irmão, a nossa cumplicidade não se explica, só se vive.","Obrigado por seres a pessoa que me conhece desde sempre, defeitos e tudo.","Irmã, obrigado por seres constante em todas as fases da minha vida."],
+'primeiro-encontro':["Estou nervoso, mas é o tipo de nervosismo bom, de expectativa boa.","Um bom primeiro encontro começa com um sorriso sincero.","Espero que esta conversa seja o início de muitas outras.","Um café e uma boa conversa já são um ótimo começo.","Gosto de conhecer as pessoas devagar, sem pressa para nada.","Que este encontro seja apenas o primeiro de muitos.","A curiosidade de te conhecer melhor já vale o encontro.","Espero que rias das minhas piadas, mesmo as mais fracas.","Um primeiro encontro bom é aquele em que perdemos a noção do tempo.","Estou curioso para saber mais sobre a tua história.","Que esta primeira conversa seja leve, sincera e sem pressa.","Gosto de encontros simples — só boa companhia já basta.","Espero sair daqui com vontade de te conhecer ainda mais.","Um bom encontro não precisa de grandes planos, só de boa energia.","Que este seja o início de uma história bonita para contar."],
+};
+
+const CANTADAS_DATA = {
+'romanticas':["Se um dia eu tiver que escolher entre respirar e amar-te, vou usar o último suspiro para dizer que te amo.","Não acredito em sorte, mas acredito que fui muito sortudo no dia em que te conheci.","Se as estrelas pudessem falar, diriam que o teu brilho é maior que o delas.","Quero ser o motivo do teu sorriso mais bonito todos os dias.","Contigo, até um simples 'bom dia' parece poesia.","Se o amor tivesse um rosto, tenho a certeza de que seria o teu.","Prometo-te só uma coisa: nunca vais duvidar do que sentes por mim.","Encontrar-te foi como encontrar a página que faltava na minha história.","Não sei se acredito em destino, mas acredito em ti."],
+'picantes':["Estás a deixar-me sem jeito... e eu queria era deixar-te sem roupa.","Posso te dizer um segredo ao ouvido? Prometo que não vai ficar só no ouvido.","Achas que sou fogo? Então cuidado, porque perto de ti eu queimo mesmo.","Gostas de aventuras? Porque comigo a noite pode ficar bem interessante.","Se eu fosse clima, hoje estaria bem quente perto de ti.","Diz-me uma coisa: preferes que eu seja cavalheiro ou atrevido esta noite?","Contigo eu perco o jeito... e ganho vontade.","Não sou bombeiro, mas acendo qualquer fogo que tu quiseres apagar.","Já disseram que tens um sorriso perigoso? Porque o meu coração acabou de correr risco."],
+'engracadas':["Desculpa perguntar, mas és GPS? Porque estou completamente perdido em ti.","És parente do sol? Porque só de te ver o meu dia já ilumina.","Achas que sou fotógrafo? Não, mas consigo imaginar-nos juntos numa boa foto.","Tens um mapa? Porque acabei de me perder nos teus olhos.","Sabes o que é 100% e 1% juntos? Nós, se me deres uma chance.","És professora? Porque só tu me consegues ensinar a gostar de estudar.","Se fosses um Wi-Fi, eu ficava conectado a ti o dia todo, sem limite de dados.","Estás cansada de andar por aí? Porque andaste na minha cabeça o dia inteiro.","Achas que sou padeiro? Porque contigo dava tudo por um pão."],
+'diretas':["Gosto de ti e não vou fingir o contrário.","Quero conhecer-te melhor, sem joguinhos.","Podemos marcar um café? Só nós os dois.","Não sou de rodeios: acho-te incrível.","Dá-me o teu número, prometo não desperdiçar.","Vim aqui só para te dizer que reparei em ti.","Quero saber o teu nome e, já agora, o teu coração também.","Sem enrolação: aceitas sair comigo?","Gosto de ser directo: quero conhecer-te."],
+'trocadilhos':["Gostas de magia? Junta as tuas mãos, levanta, baixa... o que tens nas mãos? Essa é a minha vida sem ti.","Acreditas no amor de Deus? Podes dar-me um beijo, por amor de Deus?","Como se diz eu te amo em inglês? Não te preocupes, eu também te amo.","Quero saber se estás cansada! Sabes de quê? De andar na minha cabeça a noite toda.","Tenho uma brincadeira para ti: sabes qual? De nuvem, em que eu fico nu e tu vens.","Queres ver-me a beijar-te? Então fecha os olhos, para não veres.","Estou a deixar-te sem jeito? Queria era deixar-te sem roupa.","Posso dizer-te uma coisa ao ouvido? Vou beijar-te, mas se não gostares, devolves.","Conheces a Bela? Refiro-me à bela vontade que tenho de beijar a tua boca.","Sabes o que é o infinito? É o tempo que eu queria passar contigo.","És professora de matemática? Porque somaste um mais um e deu nós dois.","Achas que sou ladrão? Porque acabaste de roubar-me o coração.","Tens um Band-Aid? Porque acabei de me magoar a cair por ti.","Sabes o que combina bem? Café de manhã e o teu nome na minha boca.","És sereia? Porque acabaste de me fazer perder o rumo.","Chamas-te Google? Porque tens tudo o que eu andava a procurar.","Sabes o que é raro? Alguém tão bonito como tu, à solta um sábado à noite.","Achas que sou eletricista? Porque contigo sinto uma corrente estranha.","És um exame difícil? Porque não paro de pensar em ti a noite toda.","Sabes o que é um bom investimento? Um café contigo hoje.","Tens um isqueiro? Porque acabaste de acender algo em mim.","Sabes onde fica o paraíso? Porque acho que acabei de o encontrar em ti.","Achas que sou astronauta? Porque o meu mundo gira à tua volta.","És uma boa receita? Porque tenho vontade de te provar.","Sabes o que é sorte? Ter-te esbarrado hoje aqui.","És médica? Porque só tu me consegues curar este coração.","Sabes que horas são? Hora de te convidar para sair comigo.","Achas que sou relojoeiro? Porque quero passar o tempo todo contigo.","Sabes o nome disto? Isto é o meu coração a bater mais rápido por ti.","És uma boa senha? Porque tenho vontade de te decorar."],
+};
+
+/* ============ TEXTOS DA INTERFACE / IDIOMAS ============ */
+const UI = {
+ 'pt-PT': {tagline:'frases & cantadas para todos os momentos', daily:'Frase do dia', dailyC:'Cantada do dia', search:'Procurar por palavra-chave ou tópico...', empty:'Nenhuma frase encontrada. Tenta outra palavra ou categoria 🙂', copied:'Copiado para a área de transferência!', favAdd:'Adicionado aos favoritos', favRem:'Removido dos favoritos', added:'Frase adicionada com sucesso!'},
+ 'pt-BR': {tagline:'frases & cantadas para todos os momentos', daily:'Frase do dia', dailyC:'Cantada do dia', search:'Buscar por palavra-chave ou tópico...', empty:'Nenhuma frase encontrada. Tenta outra palavra ou categoria 🙂', copied:'Copiado para a área de transferência!', favAdd:'Adicionado aos favoritos', favRem:'Removido dos favoritos', added:'Frase adicionada com sucesso!'},
+ 'en': {tagline:'quotes & pick-up lines for every moment', daily:'Quote of the day', dailyC:'Pick-up line of the day', search:'Search by keyword or topic...', empty:'No phrase found. Try another word or category 🙂', copied:'Copied to clipboard!', favAdd:'Added to favorites', favRem:'Removed from favorites', added:'Phrase added successfully!'}
+};
+
+/* ============ ESTADO ============ */
+let state = {
+  mode: 'frases',
+  activeCat: 'all',
+  search: '',
+  theme: localStorage.getItem('pf_theme') || 'light',
+  lang: localStorage.getItem('pf_lang') || 'pt-PT',
+  favorites: JSON.parse(localStorage.getItem('pf_favorites') || '[]'),
+  custom: JSON.parse(localStorage.getItem('pf_custom') || '{}'), // {catId:[strings]}
+  voiceGender: localStorage.getItem('pf_voiceGender') || 'female',
+  voiceURI: localStorage.getItem('pf_voiceURI') || '',
+  notifEnabled: localStorage.getItem('pf_notifEnabled') === 'true',
+  notifTime: localStorage.getItem('pf_notifTime') || '09:00',
+  tab: 'home'
+};
+
+document.documentElement.setAttribute('data-theme', state.theme);
+
+function saveState(){
+  localStorage.setItem('pf_favorites', JSON.stringify(state.favorites));
+  localStorage.setItem('pf_custom', JSON.stringify(state.custom));
+  localStorage.setItem('pf_theme', state.theme);
+  localStorage.setItem('pf_lang', state.lang);
+  localStorage.setItem('pf_voiceGender', state.voiceGender);
+  localStorage.setItem('pf_voiceURI', state.voiceURI);
+  localStorage.setItem('pf_notifEnabled', state.notifEnabled);
+  localStorage.setItem('pf_notifTime', state.notifTime);
+}
+
+function currentCategories(){ return state.mode === 'frases' ? CATEGORIES_FRASES : CATEGORIES_CANTADAS; }
+function currentData(){ return state.mode === 'frases' ? PHRASES : CANTADAS_DATA; }
+
+function allItemsFlat(){
+  const cats = currentCategories();
+  const data = currentData();
+  let out = [];
+  cats.forEach(c=>{
+    const base = data[c.id] || [];
+    const custom = state.custom[c.id] || [];
+    [...base, ...custom].forEach(text=> out.push({cat:c.id, catLabel:c.label, emoji:c.emoji, text}));
+  });
+  return out;
+}
+
+/* ============ RENDER: CHIPS ============ */
+function renderChips(){
+  const bar = document.getElementById('chipBar');
+  bar.innerHTML = '';
+  const allChip = document.createElement('div');
+  allChip.className = 'chip' + (state.activeCat==='all' ? ' active':'');
+  allChip.textContent = '🌈 Todas';
+  allChip.onclick = ()=>{ state.activeCat='all'; renderChips(); renderGrid(); };
+  bar.appendChild(allChip);
+  currentCategories().forEach(c=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (state.activeCat===c.id ? ' active':'');
+    chip.textContent = c.emoji + ' ' + c.label;
+    chip.onclick = ()=>{ state.activeCat=c.id; renderChips(); renderGrid(); };
+    bar.appendChild(chip);
+  });
+}
+
+/* ============ RENDER: GRID ============ */
+function isFav(text){ return state.favorites.some(f=>f.text===text); }
+
+function makeCard(item){
+  const card = document.createElement('div');
+  card.className = 'card';
+  const fav = isFav(item.text);
+  card.innerHTML = `
+    <div class="cat-tag">${item.emoji} ${item.catLabel}</div>
+    <p>${item.text}</p>
+    <div class="card-actions">
+      <button class="act copy">📋 Copiar</button>
+      <button class="act share">📤 Partilhar</button>
+      <button class="act fav ${fav?'active':''}">${fav?'❤️':'🤍'} Favorito</button>
+      <button class="act speak">🔊 Ouvir</button>
+    </div>`;
+  card.querySelector('.copy').onclick = ()=>{ navigator.clipboard.writeText(item.text).catch(()=>{}); showToast(UI[state.lang].copied); };
+  card.querySelector('.share').onclick = ()=> shareText(item.text);
+  card.querySelector('.speak').onclick = (e)=> speak(item.text, e.currentTarget);
+  card.querySelector('.fav').onclick = (e)=>{
+    toggleFavorite(item);
+    const nowFav = isFav(item.text);
+    e.target.closest('.act').classList.toggle('active', nowFav);
+    e.target.closest('.act').innerHTML = (nowFav?'❤️':'🤍') + ' Favorito';
+    showToast(nowFav ? UI[state.lang].favAdd : UI[state.lang].favRem);
+  };
+  return card;
+}
+
+function toggleFavorite(item){
+  const idx = state.favorites.findIndex(f=>f.text===item.text);
+  if(idx>=0) state.favorites.splice(idx,1);
+  else state.favorites.push(item);
+  saveState();
+}
+
+function shareText(text){
+  if(navigator.share){ navigator.share({text}).catch(()=>{}); }
+  else { navigator.clipboard.writeText(text).catch(()=>{}); showToast(UI[state.lang].copied); }
+}
+
+function renderGrid(){
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('emptyState');
+  grid.innerHTML = '';
+  let items;
+  if(state.tab === 'favorites'){
+    items = state.favorites;
+  } else {
+    items = allItemsFlat();
+    if(state.activeCat !== 'all') items = items.filter(i=>i.cat===state.activeCat);
+    if(state.search.trim()){
+      const q = state.search.toLowerCase();
+      items = items.filter(i=> i.text.toLowerCase().includes(q) || i.catLabel.toLowerCase().includes(q));
+    }
+  }
+  if(items.length===0){ empty.style.display='block'; return; }
+  empty.style.display='none';
+  items.forEach((it,i)=>{
+    const c = makeCard(it);
+    c.style.animationDelay = (i*0.02)+'s';
+    grid.appendChild(c);
+  });
+}
+
+/* ============ FRASE / CANTADA DO DIA ============ */
+function dayIndexSeed(){
+  const d = new Date();
+  return d.getFullYear()*1000 + dayOfYear(d);
+}
+function dayOfYear(d){
+  const start = new Date(d.getFullYear(),0,0);
+  const diff = d - start;
+  return Math.floor(diff/86400000);
+}
+function renderDaily(){
+  const items = allItemsFlat();
+  if(items.length===0) return;
+  const seed = dayIndexSeed();
+  const idx = seed % items.length;
+  const item = items[idx];
+  document.getElementById('dailyLabel').textContent = state.mode==='frases' ? UI[state.lang].daily : UI[state.lang].dailyC;
+  document.getElementById('dailyText').textContent = item.text;
+  document.getElementById('dailyCopy').onclick = ()=>{ navigator.clipboard.writeText(item.text).catch(()=>{}); showToast(UI[state.lang].copied); };
+  document.getElementById('dailyShare').onclick = ()=> shareText(item.text);
+  document.getElementById('dailySpeak').onclick = (e)=> speak(item.text, e.currentTarget);
+}
+
+/* ============ TEXT TO SPEECH (IA de voz do navegador) ============ */
+let ttsVoices = [];
+let currentUtterance = null;
+let speakingEl = null;
+
+const FEMALE_HINTS = ['female','mulher','feminina','maria','joana','luciana','helena','ines','inês','fernanda','raquel','catarina','carla','ana','sofia','luciana','zira','susan','samantha','victoria','fiona','moira','tessa','karen','google português do brasil','google pt-br'];
+const MALE_HINTS = ['male','homem','masculino','joão','joao','daniel','diego','miguel','bruno','ricardo','pedro','duarte','tiago','david','mark','fred','alex','thomas','daniel','george'];
+
+function getSystemVoices(){
+  return ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : [];
+}
+
+function guessGender(voice){
+  const n = voice.name.toLowerCase();
+  if(FEMALE_HINTS.some(h=>n.includes(h))) return 'female';
+  if(MALE_HINTS.some(h=>n.includes(h))) return 'male';
+  return 'unknown';
+}
+
+function populateVoices(){
+  ttsVoices = getSystemVoices();
+  const sel = document.getElementById('voiceSelect');
+  const status = document.getElementById('voiceStatus');
+  if(!ttsVoices.length){
+    status.textContent = 'A carregar vozes do sistema... (abre as Definições outra vez se demorar)';
+    return;
+  }
+  // Prioriza vozes em português; se não houver nenhuma, mostra todas
+  let ptVoices = ttsVoices.filter(v=>v.lang.toLowerCase().startsWith('pt'));
+  let pool = ptVoices.length ? ptVoices : ttsVoices;
+  // Filtra pelo género escolhido quando é possível identificar
+  let filtered = pool.filter(v=>guessGender(v)===state.voiceGender);
+  if(!filtered.length) filtered = pool; // se não conseguimos identificar género, mostra tudo do idioma
+
+  sel.innerHTML = '';
+  filtered.forEach(v=>{
+    const opt = document.createElement('option');
+    opt.value = v.voiceURI;
+    const g = guessGender(v);
+    const tag = g==='female' ? '👩' : g==='male' ? '👨' : '🔊';
+    opt.textContent = `${tag} ${v.name} (${v.lang})`;
+    sel.appendChild(opt);
+  });
+  // Restaura seleção guardada, se ainda existir na lista; senão usa a primeira
+  const savedMatch = filtered.find(v=>v.voiceURI===state.voiceURI);
+  if(savedMatch){ sel.value = savedMatch.voiceURI; }
+  else if(filtered[0]){ sel.value = filtered[0].voiceURI; state.voiceURI = filtered[0].voiceURI; saveState(); }
+
+  status.textContent = ptVoices.length
+    ? `${filtered.length} voz(es) em português encontradas.`
+    : `Sem voz em português neste aparelho — a usar ${filtered.length} voz(es) disponível(eis).`;
+}
+
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged = populateVoices;
+  // Alguns navegadores (Android/iOS) atrasam a lista de vozes — tentamos várias vezes
+  [200, 600, 1200, 2500].forEach(ms=> setTimeout(populateVoices, ms));
+}
+
+function setSpeakingUI(el, on){
+  if(speakingEl && speakingEl !== el){
+    speakingEl.classList.remove('active');
+    speakingEl.innerHTML = '🔊 Ouvir';
+  }
+  if(el){
+    el.classList.toggle('active', on);
+    el.innerHTML = on ? '⏸️ A falar...' : '🔊 Ouvir';
+  }
+  speakingEl = on ? el : null;
+}
+
+function speak(text, btnEl){
+  if(!('speechSynthesis' in window)){
+    showToast('Este navegador não suporta leitura por voz. Experimenta o Chrome ou o Safari.');
+    return;
+  }
+  // Se já está a falar o mesmo botão, para (funciona como play/pause)
+  if(window.speechSynthesis.speaking && btnEl && btnEl.classList.contains('active')){
+    window.speechSynthesis.cancel();
+    setSpeakingUI(btnEl, false);
+    return;
+  }
+  window.speechSynthesis.cancel();
+
+  if(!ttsVoices.length) ttsVoices = getSystemVoices();
+
+  const utter = new SpeechSynthesisUtterance(text);
+  let voice = ttsVoices.find(v=>v.voiceURI === state.voiceURI);
+  if(!voice){
+    const ptVoices = ttsVoices.filter(v=>v.lang.toLowerCase().startsWith('pt'));
+    const pool = ptVoices.length ? ptVoices : ttsVoices;
+    voice = pool.find(v=>guessGender(v)===state.voiceGender) || pool[0];
+  }
+  if(voice){
+    utter.voice = voice;
+    utter.lang = voice.lang;
+  } else {
+    utter.lang = state.lang;
+  }
+  utter.rate = parseFloat(document.getElementById('voiceRate')?.value || 0.98);
+  utter.pitch = parseFloat(document.getElementById('voicePitch')?.value || 1);
+
+  utter.onstart = ()=> setSpeakingUI(btnEl, true);
+  utter.onend = ()=> setSpeakingUI(btnEl, false);
+  utter.onerror = ()=>{ setSpeakingUI(btnEl, false); showToast('Não foi possível reproduzir a voz agora. Tenta novamente.'); };
+
+  currentUtterance = utter;
+  window.speechSynthesis.speak(utter);
+}
+
+/* ============ NOTIFICAÇÕES ============ */
+function checkNotificationTime(){
+  if(!state.notifEnabled) return;
+  if(!('Notification' in window)) return;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  const current = `${hh}:${mm}`;
+  if(current === state.notifTime){
+    const key = 'pf_notif_sent_'+now.toDateString();
+    if(localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+    const items = allItemsFlat();
+    const seed = dayIndexSeed();
+    const item = items[seed % items.length];
+    if(Notification.permission === 'granted'){
+      new Notification(state.mode==='frases' ? UI[state.lang].daily : UI[state.lang].dailyC, {body:item.text, icon:''});
+    }
+  }
+}
+setInterval(checkNotificationTime, 30000);
+
+/* ============ TOAST ============ */
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+/* ============ EVENTOS UI ============ */
+document.querySelectorAll('.mode-tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    state.mode = tab.dataset.mode;
+    state.activeCat = 'all';
+    renderChips(); renderGrid(); renderDaily(); populateNewCategorySelect();
+  };
+});
+
+document.getElementById('searchInput').addEventListener('input', (e)=>{
+  state.search = e.target.value;
+  renderGrid();
+});
+
+document.getElementById('btnTheme').onclick = ()=>{
+  state.theme = state.theme==='light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('btnTheme').textContent = state.theme==='dark' ? '☀️' : '🌙';
+  document.getElementById('switchTheme').classList.toggle('on', state.theme==='dark');
+  saveState();
+};
+
+document.getElementById('btnSettings').onclick = ()=> document.getElementById('settingsOverlay').classList.add('show');
+document.getElementById('closeSettings').onclick = ()=> document.getElementById('settingsOverlay').classList.remove('show');
+document.getElementById('settingsOverlay').onclick = (e)=>{ if(e.target.id==='settingsOverlay') e.currentTarget.classList.remove('show'); };
+
+document.getElementById('switchTheme').onclick = ()=> document.getElementById('btnTheme').click();
+
+document.getElementById('langSelect').value = state.lang;
+document.getElementById('langSelect').onchange = (e)=>{
+  state.lang = e.target.value;
+  saveState();
+  document.getElementById('tag-line').textContent = UI[state.lang].tagline;
+  document.getElementById('searchInput').placeholder = UI[state.lang].search;
+  renderDaily();
+};
+
+document.getElementById('voiceGender').value = state.voiceGender;
+document.getElementById('voiceGender').onchange = (e)=>{
+  state.voiceGender = e.target.value;
+  saveState();
+  populateVoices();
+};
+document.getElementById('voiceSelect').onchange = (e)=>{ state.voiceURI = e.target.value; saveState(); };
+document.getElementById('btnTestVoice').onclick = (e)=>{
+  const sample = state.lang==='en' ? "Hi! This is how my voice sounds." : "Olá! É assim que a minha voz soa.";
+  speak(sample, e.currentTarget);
+};
+
+document.getElementById('switchNotif').classList.toggle('on', state.notifEnabled);
+document.getElementById('switchNotif').onclick = ()=>{
+  if(!state.notifEnabled && 'Notification' in window){
+    Notification.requestPermission().then(perm=>{
+      state.notifEnabled = perm === 'granted';
+      document.getElementById('switchNotif').classList.toggle('on', state.notifEnabled);
+      saveState();
+      if(state.notifEnabled) showToast('Notificações ativadas para ' + state.notifTime);
+    });
+  } else {
+    state.notifEnabled = !state.notifEnabled;
+    document.getElementById('switchNotif').classList.toggle('on', state.notifEnabled);
+    saveState();
+  }
+};
+document.getElementById('notifTime').value = state.notifTime;
+document.getElementById('notifTime').onchange = (e)=>{ state.notifTime = e.target.value; saveState(); };
+
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    state.tab = btn.dataset.tab;
+    document.getElementById('dailyBox').style.display = state.tab==='home' ? 'block':'none';
+    document.getElementById('chipBar').style.display = (state.tab==='home'||state.tab==='favorites') ? 'flex':'none';
+    if(state.tab === 'settings2'){ document.getElementById('settingsOverlay').classList.add('show'); }
+    if(state.tab === 'blog'){ renderBlog(); } else { renderGrid(); }
+  };
+});
+
+/* ============ ADICIONAR FRASE ============ */
+function populateNewCategorySelect(){
+  const modeSel = document.getElementById('newMode').value;
+  const cats = modeSel==='frases' ? CATEGORIES_FRASES : CATEGORIES_CANTADAS;
+  const catSel = document.getElementById('newCategory');
+  catSel.innerHTML = '';
+  cats.forEach(c=>{
+    const opt = document.createElement('option');
+    opt.value = c.id; opt.textContent = c.emoji+' '+c.label;
+    catSel.appendChild(opt);
+  });
+}
+document.getElementById('newMode').onchange = populateNewCategorySelect;
+document.getElementById('btnAdd').onclick = ()=>{ populateNewCategorySelect(); document.getElementById('addOverlay').classList.add('show'); };
+document.getElementById('cancelNew').onclick = ()=> document.getElementById('addOverlay').classList.remove('show');
+document.getElementById('addOverlay').onclick = (e)=>{ if(e.target.id==='addOverlay') e.currentTarget.classList.remove('show'); };
+document.getElementById('saveNew').onclick = ()=>{
+  const text = document.getElementById('newText').value.trim();
+  const cat = document.getElementById('newCategory').value;
+  if(!text){ showToast('Escreve uma frase primeiro 🙂'); return; }
+  if(!state.custom[cat]) state.custom[cat] = [];
+  state.custom[cat].push(text);
+  saveState();
+  document.getElementById('newText').value = '';
+  document.getElementById('addOverlay').classList.remove('show');
+  showToast(UI[state.lang].added);
+  renderGrid();
+};
+
+/* ============ BLOG ============ */
+const BLOG_POSTS = [
+ {
+   title:'Como reconhecer e sair de relações de amor não correspondido',
+   text:'Amar alguém que não devolve o mesmo sentimento é uma das experiências emocionais mais desgastantes que existem. Este artigo explora os sinais de que um amor não é correspondido, o impacto psicológico de continuar investindo em algo unilateral, e passos práticos para recuperar a autoestima e redirecionar essa energia emocional para relações mais saudáveis e recíprocas.'
+ },
+ {
+   title:'A diferença entre solidão e estar sozinho: por que aprender a gostar da própria companhia importa',
+   text:'Muita gente confunde "estar sozinho" com "sentir-se sozinho". Este artigo explica, de forma acessível, a diferença psicológica entre solidão desconfortável e solitude escolhida, e como aprender a apreciar momentos a sós fortalece a autoestima, reduz a ansiedade social e melhora a qualidade das relações futuras.'
+ },
+ {
+   title:'Amizades tóxicas: como identificar sinais de falsas amizades e proteger a tua saúde mental',
+   text:'Nem toda amizade que dura anos é saudável. Este artigo aborda os sinais mais comuns de amizades tóxicas — comparação constante, apoio condicional, fofoca e inveja disfarçada de proximidade — e oferece orientações práticas para estabelecer limites saudáveis sem culpa, protegendo o bem-estar emocional a longo prazo.'
+ }
+];
+function renderBlog(){
+  const grid = document.getElementById('grid');
+  document.getElementById('emptyState').style.display='none';
+  grid.innerHTML = '';
+  BLOG_POSTS.forEach((p,i)=>{
+    const card = document.createElement('div');
+    card.className='card';
+    card.style.animationDelay=(i*0.05)+'s';
+    card.innerHTML = `<div class="cat-tag">📝 Blog · Psicologia & Bem-estar</div><p style="font-weight:800;margin-bottom:6px;">${p.title}</p><p style="font-weight:400;">${p.text}</p>`;
+    grid.appendChild(card);
+  });
+}
+
+/* ============ INIT ============ */
+function init(){
+  document.getElementById('btnTheme').textContent = state.theme==='dark' ? '☀️' : '🌙';
+  document.getElementById('switchTheme').classList.toggle('on', state.theme==='dark');
+  document.getElementById('tag-line').textContent = UI[state.lang].tagline;
+  document.getElementById('searchInput').placeholder = UI[state.lang].search;
+  renderChips();
+  renderGrid();
+  renderDaily();
+  populateNewCategorySelect();
+  setTimeout(populateVoices, 300);
+}
+init();
+</script>
+</body>
+</html>
